@@ -1,0 +1,180 @@
+{
+  "target": "antd",
+  "label": "Ant Design MCP",
+  "command": "cmd /c npx -y @ant-design/cli@6.7.2 mcp",
+  "startedAt": "2026-12-02T16:45:31.973Z",
+  "tools": [
+    {
+      "name": "antd_list",
+      "description": "List all available antd components with names, categories, and descriptions.",
+      "keys": [],
+      "required": []
+    },
+    {
+      "name": "antd_info",
+      "description": "Get component API information including props, types, and default values.",
+      "keys": [
+        "component",
+        "detail"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_doc",
+      "description": "Get the full markdown documentation for a component.",
+      "keys": [
+        "component"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_demo",
+      "description": "Get demo source code for a component. Without a name, lists all demos; with a name, returns specific demo code.",
+      "keys": [
+        "component",
+        "name"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_token",
+      "description": "Query design tokens. Without a component, returns global tokens; with a component, returns component-level tokens.",
+      "keys": [
+        "component"
+      ],
+      "required": []
+    },
+    {
+      "name": "antd_design_md",
+      "description": "Get the antd design-language document (design.md) for the target major version: YAML front-matter with the full color, typography, radius, spacing, and component token values for the default light the",
+      "keys": [],
+      "required": []
+    },
+    {
+      "name": "antd_semantic",
+      "description": "Query the semantic customization structure (classNames/styles) of a component.",
+      "keys": [
+        "component"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_changelog",
+      "description": "Query changelog entries or diff API between two versions. Provide v1+v2 for diff mode, or version for changelog query mode.",
+      "keys": [
+        "version",
+        "v1",
+        "v2",
+        "component"
+      ],
+      "required": []
+    }
+  ],
+  "calls": [
+    {
+      "name": "antd_list",
+      "args": {},
+      "ok": true,
+      "ms": 18,
+      "bytes": 9566,
+      "preview": "[{\"name\":\"Affix\",\"nameZh\":\"固钉\",\"category\":\"Other\",\"description\":\"Stick an element to the viewport.\",\"since\":\"\"},{\"name\":\"Alert\",\"nameZh\":\"警告提示\",\"category\":\"Feedback\",\"description\":\"Display warning messages that require attention.\",\"since\":\"\"},{\"name\":\"Anchor\",\"nameZh\":\"锚点\",\"category\":\"Navigation\",\"description\":\"Hyperlinks to scroll on one page.\",\"since\":\"\"},{\"name\":\"App\",\"nameZh\":\"包裹组件\",\"category\":\"Other\",\"description\":\"Application wrapper for some global usages.\",\"since\":\"\"},{\"name\":\"AutoComplete\",\"nameZh\":\"自动完成\",\"category\":\"Data Entry\",\"description\":\"Autocomplete function of input field.\",\"since\":\"\"},{\"name\":\"Avatar\",\"nameZh\":\"头像\",\"category\":\"Data Display\",\"description\":\"Used to represent users or things, supporting the display of images, icons, or characters.\",\"since\":\"\"},{\"name\":\"Badge"
+    },
+    {
+      "name": "antd_info",
+      "args": {
+        "component": "Table"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 11342,
+      "preview": "{\"name\":\"Table\",\"nameZh\":\"表格\",\"description\":\"A table displays rows of data.\",\"props\":[{\"name\":\"bordered\",\"type\":\"boolean\",\"default\":\"false\",\"since\":\"\"},{\"name\":\"classNames\",\"type\":\"Record<[SemanticDOM](#semantic-dom), string> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), string>\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"column\",\"type\":\"Partial<[ColumnType](#column)>\",\"default\":\"-\",\"since\":\"6.4.0\"},{\"name\":\"columns\",\"type\":\"[ColumnsType](#column)[]\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"components\",\"type\":\"[TableComponents](https://github.com/react-component/table/blob/7977f2b45a501728dddf0853466c1a013a7190dc/src/interface.ts#L180-L196)\",\"default\":\"-\",\"since\":\"`ExpandIcon`: 6.7.0\"},{\"name\":\"dataSource\",\"type\":\"object[]\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"expandable\",\"type\":\"[expandable]"
+    },
+    {
+      "name": "antd_doc",
+      "args": {
+        "component": "Table"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 26503,
+      "preview": "{\"name\":\"Table\",\"doc\":\"\\n## When To Use\\n\\n- To display a collection of structured data.\\n- To sort, search, paginate, filter data.\\n\\n## How To Use\\n\\nSpecify `dataSource` of Table as an array of data.\\n\\n```jsx\\nconst dataSource = [\\n  {\\n    key: '1',\\n    name: 'Mike',\\n    age: 32,\\n    address: '10 Downing Street',\\n  },\\n  {\\n    key: '2',\\n    name: 'John',\\n    age: 42,\\n    address: '10 Downing Street',\\n  },\\n];\\n\\nconst columns = [\\n  {\\n    title: 'Name',\\n    dataIndex: 'name',\\n    key: 'name',\\n  },\\n  {\\n    title: 'Age',\\n    dataIndex: 'age',\\n    key: 'age',\\n  },\\n  {\\n    title: 'Address',\\n    dataIndex: 'address',\\n    key: 'address',\\n  },\\n];\\n\\n<Table dataSource={dataSource} columns={columns} />;\\n```\\n\\n## Promotion\\n\\n- [Kitchen Sketch Plugin 💎](https://kitche"
+    },
+    {
+      "name": "antd_demo",
+      "args": {
+        "component": "Table"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 7125,
+      "preview": "{\"component\":\"Table\",\"demos\":[{\"name\":\"ajax\",\"title\":\"Ajax\",\"description\":\"This example shows how to fetch and present data from a remote server, and how to implement filtering and sorting in server side by sending related parameters to server.\"},{\"name\":\"auto-height\",\"title\":\"Auto height\",\"description\":\"Wrap Table to make it always fill the container height automatically.\"},{\"name\":\"basic\",\"title\":\"Basic Usage\",\"description\":\"Simple table with actions.\"},{\"name\":\"bordered\",\"title\":\"border, title and footer\",\"description\":\"Add border, title and footer for table.\"},{\"name\":\"colspan-rowspan\",\"title\":\"colSpan and rowSpan\",\"description\":\"Table column title supports `colSpan` that set in `column`.\"},{\"name\":\"column-defaults\",\"title\":\"Shared column props\",\"description\":\"Use `column` to set share"
+    },
+    {
+      "name": "antd_token",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "bytes": 40422,
+      "preview": "{\"tokens\":[{\"name\":\"borderRadius\",\"type\":\"number\",\"default\":\"\",\"description\":\"Border radius of base components\",\"descriptionZh\":\"基础组件的圆角大小，例如按钮、输入框、卡片等\"},{\"name\":\"colorBgBase\",\"type\":\"string\",\"default\":\"\",\"description\":\"Used to derive the base variable of the background color gradient. In v5, we added a layer of background color derivation algorithm to produce map token of background color. But PLEASE DO NOT USE this Seed Token directly in the code!\",\"descriptionZh\":\"用于派生背景色梯度的基础变量，v5 中我们添加了一层背景色的派生算法可以产出梯度明确的背景色的梯度变量。但请不要在代码中直接使用该 Seed Token ！\"},{\"name\":\"colorError\",\"type\":\"string\",\"default\":\"\",\"description\":\"Used to represent the visual elements of the operation failure, such as the error Button, error Result component, etc.\",\"descriptionZh\":\"用于表示操作失败的 Token 序列，如失败按钮、错误状态提示（Result）组件等。\"}"
+    },
+    {
+      "name": "antd_token",
+      "args": {
+        "component": "Button"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 5055,
+      "preview": "{\"component\":\"Button\",\"tokens\":[{\"name\":\"contentFontSize\",\"type\":\"number\",\"default\":\"\",\"description\":\"Font size of button content\",\"descriptionZh\":\"按钮内容字体大小\"},{\"name\":\"contentFontSizeLG\",\"type\":\"number\",\"default\":\"\",\"description\":\"Font size of large button content\",\"descriptionZh\":\"大号按钮内容字体大小\"},{\"name\":\"contentFontSizeSM\",\"type\":\"number\",\"default\":\"\",\"description\":\"Font size of small button content\",\"descriptionZh\":\"小号按钮内容字体大小\"},{\"name\":\"dangerColor\",\"type\":\"string\",\"default\":\"\",\"description\":\"Text color of danger button\",\"descriptionZh\":\"危险按钮文本颜色\"},{\"name\":\"dangerShadow\",\"type\":\"string\",\"default\":\"\",\"description\":\"Shadow of danger button\",\"descriptionZh\":\"危险按钮阴影\"},{\"name\":\"dashedBgDisabled\",\"type\":\"string\",\"default\":\"\",\"description\":\"\",\"descriptionZh\":\"type='dashed' 禁用状态下的背景颜色\"},{\"name\":\""
+    },
+    {
+      "name": "antd_design_md",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "bytes": 21447,
+      "preview": "{\"doc\":\"---\\nversion: alpha\\nname: Ant Design\\ndescription: Enterprise-grade React UI design system from Ant Group, built around the values Natural, Certain, Meaningful, and Growing.\\ncolors:\\n  primary: '#1677FF'\\n  success: '#52C41A'\\n  warning: '#FAAD14'\\n  error: '#FF4D4F'\\n  info: '#1677FF'\\n  blue: '#1677FF'\\n  blue-7: '#0958D9'\\n  purple: '#722ED1'\\n  cyan: '#13C2C2'\\n  green: '#52C41A'\\n  magenta: '#EB2F96'\\n  red: '#F5222D'\\n  orange: '#FA8C16'\\n  yellow: '#FADB14'\\n  volcano: '#FA541C'\\n  geekblue: '#2F54EB'\\n  gold: '#FAAD14'\\n  lime: '#A0D911'\\n  surface: '#FFFFFF'\\n  surface-container: '#FAFAFA'\\n  surface-layout: '#F5F5F5'\\n  on-surface: '#1F1F1F'\\n  on-surface-variant: '#595959'\\n  on-surface-disabled: '#BFBFBF'\\n  outline: '#D9D9D9'\\n  outline-variant: '#F0F0F0'\\ntypography"
+    },
+    {
+      "name": "antd_semantic",
+      "args": {
+        "component": "Button"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 744,
+      "preview": "{\"name\":\"Button\",\"semanticStructure\":[{\"key\":\"root\",\"description\":\"Root element with comprehensive button styling including border, background, padding, border-radius, box-shadow, transitions, cursor, font-weight, alignment, and layout properties\",\"descriptionZh\":\"根元素，包含边框样式、背景色、内边距、圆角、阴影效果、过渡动画、光标样式、文字权重、对齐方式等完整的按钮外观样式\"},{\"key\":\"icon\",\"description\":\"Icon element with font-size, color inheritance, and SVG style reset for proper icon display\",\"descriptionZh\":\"图标元素，包含图标的字体大小、颜色继承、SVG 样式重置等图标显示相关样式\"},{\"key\":\"content\",\"description\":\"Content element that wraps button text with typography styles including nowrap, text-align center, and Chinese character spacing optimization\",\"descriptionZh\":\"内容元素，包装按钮文本内容，控制文本的不换行显示、居中对齐、中文字符间距优化等文本排版样式\"}]}"
+    },
+    {
+      "name": "antd_changelog",
+      "args": {
+        "component": "Table"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 24450,
+      "preview": "{\"entries\":[{\"version\":\"6.7.2\",\"date\":\"2026-11-23\",\"changes\":[{\"component\":\"Form\",\"type\":\"fix\",\"description\":\"🐞 Fix Form validation messages showing `undefined` as the field label when Form.Item `name` is `0`.\"},{\"component\":\"Table\",\"type\":\"fix\",\"description\":\"🐞 Fix Table `defaultSortOrder` being ignored on grouping columns.\"},{\"component\":\"Table\",\"type\":\"fix\",\"description\":\"🐞 Fix Table custom `filterSearch` callbacks receiving a lowercased and trimmed query in menu mode.\"},{\"component\":\"Layout\",\"type\":\"fix\",\"description\":\"🐞 Fix Layout.Header, Layout.Content, and Layout.Footer failing to apply `rootClassName`.\"},{\"component\":\"Layout\",\"type\":\"fix\",\"description\":\"🐞 Fix Layout.Header, Layout.Content, and Layout.Footer losing styles when using a custom `prefixCls`. [-jia-nan](https://gith"
+    },
+    {
+      "name": "antd_info",
+      "args": {
+        "component": "DefinitelyNotAComponent"
+      },
+      "ok": false,
+      "ms": 1,
+      "bytes": 101,
+      "preview": "{\"error\":true,\"code\":\"COMPONENT_NOT_FOUND\",\"message\":\"Component 'DefinitelyNotAComponent' not found\"}"
+    }
+  ],
+  "stderr": [],
+  "serverInfo": "{\"name\":\"antd\",\"version\":\"6.7.2\"}",
+  "finishedAt": "2026-12-02T16:45:33.494Z"
+}

@@ -1,0 +1,164 @@
+{
+  "target": "semi",
+  "label": "Semi Design MCP",
+  "command": "cmd /c npx -y @douyinfe/semi-mcp@1.0.22",
+  "startedAt": "2026-12-02T16:47:02.961Z",
+  "tools": [
+    {
+      "name": "get_semi_document",
+      "description": "获取 Semi Design 组件文档、额外文档或组件列表。支持获取：1) 组件文档（如 Button、Input 等组件）；2) 额外文档，包括：advanced 分类下的文档（customize-theme、dark-mode、design-source、design-to-code）、ecosystem 分类下的文档（changelog、faq、react19、tailwind、update",
+      "keys": [
+        "componentName",
+        "version"
+      ],
+      "required": []
+    },
+    {
+      "name": "get_semi_code_block",
+      "description": "获取 Semi Design 组件文档中的特定代码块。当文档较大时，代码块会被隐藏，使用此工具可以获取指定序号的代码块内容",
+      "keys": [
+        "componentName",
+        "codeBlockIndex",
+        "version"
+      ],
+      "required": [
+        "componentName",
+        "codeBlockIndex"
+      ]
+    },
+    {
+      "name": "get_component_file_list",
+      "description": "获取 Semi Design 组件的所有文件路径列表。\n\n返回组件在 @douyinfe/semi-foundation 和 @douyinfe/semi-ui 中的所有文件路径。\n\n路径格式示例：\n- @douyinfe/semi-foundation/table/foundation.ts\n- @douyinfe/semi-ui/table/index.tsx\n- @douyinfe/semi",
+      "keys": [
+        "componentName",
+        "version"
+      ],
+      "required": [
+        "componentName"
+      ]
+    },
+    {
+      "name": "get_file_code",
+      "description": "获取 Semi Design 组件文件的代码内容。\n\n输入文件路径（从 get_component_file_list 工具获取），返回文件代码。\n\n默认行为：\n- .ts/.tsx 文件且行数 >= 500：函数体被替换为 \"{ ... }\"，只显示代码结构\n- .ts/.tsx 文件且行数 < 500：显示完整代码\n- 其他文件（.scss 等）：显示完整内容\n\n可通过 fullCode 参数",
+      "keys": [
+        "filePath",
+        "version",
+        "fullCode"
+      ],
+      "required": [
+        "filePath"
+      ]
+    },
+    {
+      "name": "get_function_code",
+      "description": "获取 Semi Design 组件文件中指定函数的完整实现。\n\n输入文件路径和函数名，返回函数的完整代码（包含函数体）。\n\n支持的函数类型：\n- 普通函数声明: function foo() {}\n- 箭头函数: const foo = () => {}\n- 类方法: class Foo { bar() {} }\n- getter/setter: get foo() {} / set foo() ",
+      "keys": [
+        "filePath",
+        "functionName",
+        "version"
+      ],
+      "required": [
+        "filePath",
+        "functionName"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "name": "get_semi_document",
+      "args": {
+        "componentName": "Table"
+      },
+      "ok": true,
+      "ms": 8,
+      "bytes": 39241,
+      "preview": "===== index.md =====\n[注意: 此文档原有 6374 行，包含 54 个代码块已被隐藏。使用 get_semi_code_block 工具查看具体代码]\n\n---\nlocaleCode: zh-CN\norder: 81\ncategory: 展示类\ntitle: Table 表格\nicon: doc-table\nbrief: 表格用于呈现结构化的数据内容，通常会伴随提供对数据进行操作（排序、搜索、分页……）的能力。\n---\n\n## 如何使用\n\n往 Table 传入表头 `columns` 和数据 `dataSource` 进行渲染。\n\n<Notice title='注意事项'>\n\n请为 `dataSource` 中的每个数据项提供一个与其他数据项值不同的 `key`，或者使用 `rowKey` 参数指定一个作为主键的属性名，表格的行选择、展开等绝大多数行操作功能都会使用到。\n\n</Notice>\n\n```text\n[代码块 #1 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 1\n```\n\n## 代码演示\n\n### 基本表格\n\n对于表格，最基本的两个参数为 `dataSource` 和 `columns`，前者为数据项，后者为每列的配置，二者皆为数组类型。\n\n```text\n[代码块 #2 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 2\n```\n\n### JSX 写法\n\n你也可以使用 JSX 语法定义 `columns`，注意 Table 仅支持 `columns` 的 JSX 语法定义。你不能够使用"
+    },
+    {
+      "name": "get_semi_document",
+      "args": {
+        "componentName": "Table",
+        "version": "2.105.2"
+      },
+      "ok": true,
+      "ms": 4,
+      "bytes": 39241,
+      "preview": "===== index.md =====\n[注意: 此文档原有 6374 行，包含 54 个代码块已被隐藏。使用 get_semi_code_block 工具查看具体代码]\n\n---\nlocaleCode: zh-CN\norder: 81\ncategory: 展示类\ntitle: Table 表格\nicon: doc-table\nbrief: 表格用于呈现结构化的数据内容，通常会伴随提供对数据进行操作（排序、搜索、分页……）的能力。\n---\n\n## 如何使用\n\n往 Table 传入表头 `columns` 和数据 `dataSource` 进行渲染。\n\n<Notice title='注意事项'>\n\n请为 `dataSource` 中的每个数据项提供一个与其他数据项值不同的 `key`，或者使用 `rowKey` 参数指定一个作为主键的属性名，表格的行选择、展开等绝大多数行操作功能都会使用到。\n\n</Notice>\n\n```text\n[代码块 #1 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 1\n```\n\n## 代码演示\n\n### 基本表格\n\n对于表格，最基本的两个参数为 `dataSource` 和 `columns`，前者为数据项，后者为每列的配置，二者皆为数组类型。\n\n```text\n[代码块 #2 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 2\n```\n\n### JSX 写法\n\n你也可以使用 JSX 语法定义 `columns`，注意 Table 仅支持 `columns` 的 JSX 语法定义。你不能够使用"
+    },
+    {
+      "name": "get_semi_document",
+      "args": {
+        "componentName": "Table",
+        "version": "2.90.2"
+      },
+      "ok": true,
+      "ms": 5,
+      "bytes": 36897,
+      "preview": "===== index.md =====\n[注意: 此文档原有 6046 行，包含 51 个代码块已被隐藏。使用 get_semi_code_block 工具查看具体代码]\n\n---\nlocaleCode: zh-CN\norder: 80\ncategory: 展示类\ntitle: Table 表格\nicon: doc-table\nbrief: 表格用于呈现结构化的数据内容，通常会伴随提供对数据进行操作（排序、搜索、分页……）的能力。\n---\n\n## 如何使用\n\n往 Table 传入表头 `columns` 和数据 `dataSource` 进行渲染。\n\n<Notice title='注意事项'>\n 请为 `dataSource` 中的每个数据项提供一个与其他数据项值不同的 `key`，或者使用 `rowKey` 参数指定一个作为主键的属性名，表格的行选择、展开等绝大多数行操作功能都会使用到。\n</Notice>\n\n```text\n[代码块 #1 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 1\n```\n\n## 代码演示\n\n### 基本表格\n\n对于表格，最基本的两个参数为 `dataSource` 和 `columns`，前者为数据项，后者为每列的配置，二者皆为数组类型。\n\n```text\n[代码块 #2 已隐藏]\n要查看此代码，请使用 get_semi_code_block 工具，传入参数:\n- componentName: \"Table\"\n- codeBlockIndex: 2\n```\n\n### JSX 写法\n\n你也可以使用 JSX 语法定义 `columns`，注意 Table 仅支持 `columns` 的 JSX 语法定义。你不能够使用任"
+    },
+    {
+      "name": "get_semi_code_block",
+      "args": {
+        "componentName": "Table",
+        "codeBlockIndex": 1
+      },
+      "ok": true,
+      "ms": 3,
+      "bytes": 1660,
+      "preview": "组件 Table 代码块 #1 (来自 index.md):\n\n```jsx import\nimport React from 'react';\nimport { Table, Tag } from '@douyinfe/semi-ui';\n\nfunction App() {\n    const columns = [\n        {\n            title: '标题',\n            dataIndex: 'name',\n        },\n        {\n            title: '大小',\n            dataIndex: 'size',\n        },\n        {\n            title: '所有者',\n            dataIndex: 'owner',\n        },\n        {\n            title: '更新日期',\n            dataIndex: 'updateTime',\n        },\n    ];\n    const data = [\n        {\n            key: '1',\n            name: 'Semi Design 设计稿.fig',\n            nameIconSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/figma-icon.png',\n            size: '2M',\n            owner: '姜鹏志',\n            status: 'success',\n            updateTime:"
+    },
+    {
+      "name": "get_component_file_list",
+      "args": {
+        "componentName": "Table"
+      },
+      "ok": true,
+      "ms": 3,
+      "bytes": 1792,
+      "preview": "组件: Table\n版本: 2.89.2-alpha.3\n总文件数: 38\n\n文件类型统计:\n  .ts:   11\n  .tsx:  21\n  .d.ts: 0\n  .scss: 6\n  其他:  0\n\n===== 文件列表 =====\n\n@douyinfe/semi-foundation/table/animation.scss\n@douyinfe/semi-foundation/table/bodyFoundation.ts\n@douyinfe/semi-foundation/table/cellFoundation.ts\n@douyinfe/semi-foundation/table/constants.ts\n@douyinfe/semi-foundation/table/foundation.ts\n@douyinfe/semi-foundation/table/mixin.scss\n@douyinfe/semi-foundation/table/operationPanel.scss\n@douyinfe/semi-foundation/table/rtl.scss\n@douyinfe/semi-foundation/table/table.scss\n@douyinfe/semi-foundation/table/tableRowFoundation.ts\n@douyinfe/semi-foundation/table/tableSelectionCellFoundation.ts\n@douyinfe/semi-foundation/table/utils.ts\n@douyinfe/semi-foundation/table/variables.scss\n@douyinfe/semi-ui/table/ColGroup.tsx\n@douyinfe/semi-ui/t"
+    },
+    {
+      "name": "get_file_code",
+      "args": {
+        "filePath": "@douyinfe/semi-ui/table/index.tsx"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 2006,
+      "preview": "文件: @douyinfe/semi-ui/table/index.tsx\n版本: 2.89.2-alpha.3\n行数: 52\n大小: 1869 字符\n============================================================\nimport React from 'react';\nimport PropTypes from 'prop-types';\nimport NormalTable from './Table';\nimport ResizableTable from './ResizableTable';\nimport Column from './Column';\nimport { strings } from '@douyinfe/semi-foundation/table/constants';\nimport { TableProps, Data } from './interface';\nimport ConfigContext, { ContextValue } from '../configProvider/context';\nimport { getDefaultPropsFromGlobalConfig } from '../_utils';\n\nclass Table<RecordType extends Record<string, any> = Data> extends React.PureComponent<TableProps<RecordType>> {\n    static Column = Column;\n    static __SemiComponentName__ = \"Table\";\n    static DEFAULT_KEY_COLUMN_SELECTION = strings."
+    },
+    {
+      "name": "get_function_code",
+      "args": {
+        "filePath": "@douyinfe/semi-ui/table/foundation.ts",
+        "functionName": "createTableState"
+      },
+      "ok": false,
+      "ms": 60007,
+      "error": "Request timed out"
+    },
+    {
+      "name": "get_semi_document",
+      "args": {
+        "componentName": "DefinitelyNotAComponent"
+      },
+      "ok": true,
+      "ms": 4,
+      "bytes": 1008,
+      "preview": "未找到组件 \"DefinitelyNotAComponent\" 的文档 (版本 latest)。\n\n可用组件列表：_base, _cssanimation, _portal, _sortable, _utils, aichatdialogue, aichatinput, anchor, audioplayer, autocomplete, avatar, backtop, badge, banner, breadcrumb, button, calendar, card, carousel, cascader, chat, checkbox, codehighlight, collapse, collapsible, colorpicker, configprovider, cropper, datepicker, descriptions, divider, dragmove, dropdown, empty, feedback, floatbutton, form, grid, highlight, hotkeys, iconbutton, icons, image, index.d.ts, index.js, input, inputnumber, jsonviewer, layout, list, locale, lottie, markdownrender, modal, navigation, notification, overflowlist, pagination, pincode, popconfirm, popover, progress, radio, rating, react19-adapter.d.ts, react19-adapter.js, resizable, resizeobserver, scrolllist, select, sid"
+    },
+    {
+      "name": "get_file_code",
+      "args": {
+        "filePath": "not/a/valid/path.tsx"
+      },
+      "ok": false,
+      "ms": 1,
+      "bytes": 104,
+      "preview": "错误：无效的文件路径格式。路径应为 @douyinfe/semi-foundation/xxx 或 @douyinfe/semi-ui/xxx 格式。\n\n提供的路径: not/a/valid/path.tsx"
+    }
+  ],
+  "stderr": [],
+  "serverInfo": "{\"name\":\"semi-mcp\",\"version\":\"1.0.22\"}",
+  "finishedAt": "2026-12-02T16:48:04.827Z"
+}

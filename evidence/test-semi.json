@@ -1,0 +1,81 @@
+{
+  "target": "semi",
+  "url": "http://127.0.0.1:5174/",
+  "checks": [
+    {
+      "name": "初始加载渲染任务行",
+      "pass": true,
+      "detail": "首页渲染 10 条数据行（分页 10）"
+    },
+    {
+      "name": "默认按出发时间升序",
+      "pass": true,
+      "detail": "首行时间=12-03 06:00，末行时间=12-03 12:59"
+    },
+    {
+      "name": "状态筛选=已完成",
+      "pass": true,
+      "detail": "筛出 10 行；样本=[\"DD-20261203-08 12月3日 12:59 杭州西站 → 黄山北站 L-611 陈立群 执行中 浙A·D6607 宇通 ZK6106 · 41 座 19 人 已完成 详情\",\"DD-20261203-09 12月3日 15:16 萧山机场 → 义乌商贸城 L-506 吴建国 休息 浙A·D5512 金龙 XMQ6900 · 37 座 26 人 已完成 详情\"]"
+    },
+    {
+      "name": "清空筛选恢复列表",
+      "pass": true,
+      "detail": "恢复到 10 行"
+    },
+    {
+      "name": "搜索无结果展示空态",
+      "pass": true,
+      "detail": "页面出现“当前筛选条件下没有任务”"
+    },
+    {
+      "name": "详情抽屉打开",
+      "pass": true,
+      "detail": "{\"open\":true,\"activeInside\":false,\"activeTag\":\"BUTTON\",\"activeText\":\"详情\"}"
+    },
+    {
+      "name": "抽屉打开后焦点进入抽屉",
+      "pass": false,
+      "detail": "activeElement=BUTTON \"详情\""
+    },
+    {
+      "name": "Esc 关闭抽屉",
+      "pass": true,
+      "detail": "{\"closed\":true,\"activeText\":\"详情\",\"activeTag\":\"BUTTON\"}"
+    },
+    {
+      "name": "关闭后焦点回到触发按钮",
+      "pass": true,
+      "detail": "activeElement=BUTTON \"详情\""
+    },
+    {
+      "name": "模拟失败展示错误提示",
+      "pass": true,
+      "detail": "展示“刷新失败”提示条"
+    },
+    {
+      "name": "重试后恢复数据",
+      "pass": true,
+      "detail": "重试按钮=true，恢复 10 行"
+    },
+    {
+      "name": "Tab 可遍历控件",
+      "pass": true,
+      "detail": "14 次 Tab 命中 14 个可见控件"
+    },
+    {
+      "name": "焦点指示可见",
+      "pass": true,
+      "detail": "14/14 有可见焦点；序列=刷新 > 模拟接口失败 > 切换深浅主题 > Choose date > 开始日期 > 结束日期 > 全部线路 > 全部司机 > 全部车辆 > 全部状态 > 关键字搜索 > 打开任务 DD-20261203-01 详情抽屉 > 打开任务 DD-20261203-16 详情抽屉 > 打开任务 DD-20261203-06 详情抽屉"
+    },
+    {
+      "name": "状态列含文字",
+      "pass": true,
+      "detail": "[\"DD-20261203-01\",\"12月3日 06:00\",\"杭州西站 → 湖州汽车站\\nL-315\",\"未派单\",\"未派车\",\"8 人\",\"待派单\",\"详情\"]"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "passed": 13,
+    "total": 14
+  }
+}

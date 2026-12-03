@@ -1,0 +1,56 @@
+{
+  "issues": [
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/App.tsx",
+      "line": 94,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Alert `message` is deprecated. Content of Alert, please use `title` instead"
+    },
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/components/FleetOverview.tsx",
+      "line": 64,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Statistic `valueStyle` is deprecated. Set value section style, please use `styles.content` instead"
+    },
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/components/TaskDrawer.tsx",
+      "line": 27,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Drawer `width` is deprecated. Width of the Drawer dialog, please use `size` instead"
+    },
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/components/TaskDrawer.tsx",
+      "line": 51,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Space `direction` is deprecated. The space direction"
+    },
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/components/TaskFilters.tsx",
+      "line": 66,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Select `optionFilterProp` is deprecated. Deprecated, see `showSearch.optionFilterProp`"
+    },
+    {
+      "file": "D:/Agent工作区/antd-semi-lab/antd-dispatch-demo/src/components/TaskFilters.tsx",
+      "line": 79,
+      "rule": "deprecated",
+      "severity": "warning",
+      "message": "Select `optionFilterProp` is deprecated. Deprecated, see `showSearch.optionFilterProp`"
+    }
+  ],
+  "skippedFiles": [],
+  "partial": false,
+  "summary": {
+    "total": 6,
+    "deprecated": 6,
+    "a11y": 0,
+    "usage": 0,
+    "performance": 0,
+    "skipped": 0
+  }
+}

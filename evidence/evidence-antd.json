@@ -1,0 +1,115 @@
+{
+  "target": "antd",
+  "label": "Ant Design MCP (@ant-design/cli@6.7.2)",
+  "command": "cmd /c npx -y @ant-design/cli@6.7.2 mcp",
+  "startedAt": "2026-12-02T16:45:08.267Z",
+  "serverInfo": "{\"name\":\"antd\",\"version\":\"6.7.2\"}",
+  "capabilities": "{\"prompts\":{},\"tools\":{}}",
+  "instructions": "",
+  "tools": [
+    {
+      "name": "antd_list",
+      "title": null,
+      "description": "List all available antd components with names, categories, and descriptions.",
+      "inputKeys": [],
+      "required": []
+    },
+    {
+      "name": "antd_info",
+      "title": null,
+      "description": "Get component API information including props, types, and default values.",
+      "inputKeys": [
+        "component",
+        "detail"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_doc",
+      "title": null,
+      "description": "Get the full markdown documentation for a component.",
+      "inputKeys": [
+        "component"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_demo",
+      "title": null,
+      "description": "Get demo source code for a component. Without a name, lists all demos; with a name, returns specific demo code.",
+      "inputKeys": [
+        "component",
+        "name"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_token",
+      "title": null,
+      "description": "Query design tokens. Without a component, returns global tokens; with a component, returns component-level tokens.",
+      "inputKeys": [
+        "component"
+      ],
+      "required": []
+    },
+    {
+      "name": "antd_design_md",
+      "title": null,
+      "description": "Get the antd design-language document (design.md) for the target major version: YAML front-matter with the full color, typography, radius, spacing, and component token values for the default light theme, plus prose on the design principles. Use to understand antd's overall design language or to feed",
+      "inputKeys": [],
+      "required": []
+    },
+    {
+      "name": "antd_semantic",
+      "title": null,
+      "description": "Query the semantic customization structure (classNames/styles) of a component.",
+      "inputKeys": [
+        "component"
+      ],
+      "required": [
+        "component"
+      ]
+    },
+    {
+      "name": "antd_changelog",
+      "title": null,
+      "description": "Query changelog entries or diff API between two versions. Provide v1+v2 for diff mode, or version for changelog query mode.",
+      "inputKeys": [
+        "version",
+        "v1",
+        "v2",
+        "component"
+      ],
+      "required": []
+    }
+  ],
+  "calls": [
+    {
+      "name": "antd_list",
+      "args": {},
+      "ok": true,
+      "ms": 20,
+      "bytes": 9566,
+      "preview": "[{\"name\":\"Affix\",\"nameZh\":\"固钉\",\"category\":\"Other\",\"description\":\"Stick an element to the viewport.\",\"since\":\"\"},{\"name\":\"Alert\",\"nameZh\":\"警告提示\",\"category\":\"Feedback\",\"description\":\"Display warning messages that require attention.\",\"since\":\"\"},{\"name\":\"Anchor\",\"nameZh\":\"锚点\",\"category\":\"Navigation\",\"description\":\"Hyperlinks to scroll on one page.\",\"since\":\"\"},{\"name\":\"App\",\"nameZh\":\"包裹组件\",\"category\":\"Other\",\"description\":\"Application wrapper for some global usages.\",\"since\":\"\"},{\"name\":\"AutoComplete\",\"nameZh\":\"自动完成\",\"category\":\"Data Entry\",\"description\":\"Autocomplete function of input field.\",\"since\":\"\"},{\"name\":\"Avatar\",\"nameZh\":\"头像\",\"category\":\"Data Display\",\"description\":\"Used to represent users or things, supporting the display of images, icons, or characters.\",\"since\":\"\"},{\"name\":\"Badge\",\"nameZh\":\"徽标数\",\"category\":\"Data Display\",\"description\":\"Small numerical value or status descriptor for UI elements.\",\"since\":\"\"},{\"name\":\"BorderBeam\",\"nameZh\":\"边框流光\",\"category\":\"Other\",\"description\":\"Decorative component that renders a moving beam along a container border.\",\"since\":\"\"},{\"name\":\"Breadcrumb\",\"nameZh\":\"面包屑\",\"category\":\"Navigation\",\"description\":\"Display the current location within a hierarchy. And allow going back to states higher up in the hierarchy.\",\"since\":\"\"},{\"name\":\"Button\",\"nameZh\":\"按钮\",\"category\":\"General\",\"description\":\"To trigger an operation.\",\"since\":\"\"},{\"name\":\"Calendar\",\"nameZh\":\"日历\",\"category\":\"Data Display\",\"description\":\"A container that displays data in ca"
+    },
+    {
+      "name": "antd_info",
+      "args": {
+        "component": "Table"
+      },
+      "ok": true,
+      "ms": 1,
+      "bytes": 11342,
+      "preview": "{\"name\":\"Table\",\"nameZh\":\"表格\",\"description\":\"A table displays rows of data.\",\"props\":[{\"name\":\"bordered\",\"type\":\"boolean\",\"default\":\"false\",\"since\":\"\"},{\"name\":\"classNames\",\"type\":\"Record<[SemanticDOM](#semantic-dom), string> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), string>\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"column\",\"type\":\"Partial<[ColumnType](#column)>\",\"default\":\"-\",\"since\":\"6.4.0\"},{\"name\":\"columns\",\"type\":\"[ColumnsType](#column)[]\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"components\",\"type\":\"[TableComponents](https://github.com/react-component/table/blob/7977f2b45a501728dddf0853466c1a013a7190dc/src/interface.ts#L180-L196)\",\"default\":\"-\",\"since\":\"`ExpandIcon`: 6.7.0\"},{\"name\":\"dataSource\",\"type\":\"object[]\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"expandable\",\"type\":\"[expandable](#expandable)\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"footer\",\"type\":\"function(currentPageData)\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"getPopupContainer\",\"type\":\"(triggerNode) => HTMLElement\",\"default\":\"() => TableHtmlElement\",\"since\":\"\"},{\"name\":\"loading\",\"type\":\"boolean | [Spin Props](/components/spin/#api)\",\"default\":\"false\",\"since\":\"\"},{\"name\":\"locale\",\"type\":\"object\",\"default\":\"[Default Value](https://github.com/ant-design/ant-design/blob/6dae4a7e18ad1ba193aedd5ab6867e1d823e2aa4/components/locale/en_US.tsx#L19-L37)\",\"since\":\"\"},{\"name\":\"pagination\",\"type\":\"object | `false`\",\"default\":\"-\",\"since\":\"\"},{\"name\":\"rowClassName\",\"type\":\"function(record, index): string\",\"default\":\"-\",\"since\":\"\"},{\"nam"
+    }
+  ],
+  "errors": [],
+  "connectMs": 1331,
+  "finishedAt": "2026-12-02T16:45:09.623Z"
+}
